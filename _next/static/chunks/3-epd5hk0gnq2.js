@@ -1,0 +1,16 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,2997,a=>{"use strict";var b=a.i(90072),c=a.i(23024),d=a.i(23787),e=a.i(45748),f=a.i(22426);let g=215*f.T,h=f.D.x.wallIn*f.T,i=(f.D.x.wallOut-4)*f.T,j=16*Math.tan(b.rB.degToRad(f.D.aimMaxDeg)),k=f.D.nozzle.face*f.T;function l(a,b,c){let d=c,e=Float32Array.from({length:b*b},()=>(d=Math.imul(d,1664525)+0x3c6ef35f>>>0)/0x100000000),f=a=>a*a*(3-2*a);return(c,d)=>{let g=c/a*b,h=d/a*b,i=Math.floor(g),j=Math.floor(h),k=f(g-i),l=f(h-j),m=(a,c)=>e[c%b*b+a%b];return(m(i,j)*(1-k)+m(i+1,j)*k)*(1-l)+(m(i,j+1)*(1-k)+m(i+1,j+1)*k)*l}}let m=(0,e.q)(function*(){let a=new Uint8Array(262144),c=[l(256,8,3),l(256,16,5),l(256,32,7)],d=[l(256,16,11),l(256,32,13),l(256,64,17)],e=[l(256,48,19),l(256,96,23)],f=[l(256,10,29),l(256,24,31)];for(let b=0;b<256;b++){b%32==0&&(yield);for(let g=0;g<256;g++){let h=(256*b+g)*4;a[h]=255*(.55*c[0](g,b)+.3*c[1](g,b)+.15*c[2](g,b)),a[h+1]=255*(.5*d[0](g,b)+.32*d[1](g,b)+.18*d[2](g,b)),a[h+2]=255*(.6*e[0](g,b)+.4*e[1](g,b));let i=Math.abs(2*(.68*f[0](g,b)+.32*f[1](g,b))-1);a[h+3]=255*Math.max(0,1-2.2*i)}}let g=new b.U7(a,256,256);return g.wrapS=g.wrapT=b.FP,g.magFilter=b.VV,g.minFilter=b.Q4,g.generateMipmaps=!0,g.anisotropy=8,g.needsUpdate=!0,g}),n=(0,e.q)(function*(){let a=c._?32:64,d=(a,b)=>{let c=b;return{cells:a,grid:Float32Array.from({length:a**3},()=>(c=Math.imul(c,1664525)+0x3c6ef35f>>>0)/0x100000000)}},e=a=>a*a*(3-2*a),f=({cells:b,grid:c},d,f,g)=>{let[h,i,j]=[d/a*b,f/a*b,g/a*b],[k,l,m]=[0|h,0|i,0|j],[n,o,p]=[e(h-k),e(i-l),e(j-m)],[q,r,s]=[(k+1)%b,(l+1)%b,(m+1)%b],t=(a,d,e)=>c[(e*b+d)*b+a];return((t(k,l,m)*(1-n)+t(q,l,m)*n)*(1-o)+(t(k,r,m)*(1-n)+t(q,r,m)*n)*o)*(1-p)+((t(k,l,s)*(1-n)+t(q,l,s)*n)*(1-o)+(t(k,r,s)*(1-n)+t(q,r,s)*n)*o)*p},[g,h,i]=[d(4,41),d(8,43),d(16,47)],j=new Uint8Array(a*a*a*2),k=0;for(let b=0;b<a;b++){b%4==0&&(yield);for(let c=0;c<a;c++)for(let d=0;d<a;d++){let a=f(h,d,c,b),e=f(i,d,c,b);j[k++]=255*(.6*f(g,d,c,b)+.28*a+.12*e),j[k++]=255*(.45*a+.55*e)}}let l=new b.HY(j,a,a,a);return l.format=b.V9,l.unpackAlignment=1,l.wrapS=l.wrapT=l.wrapR=b.FP,l.magFilter=l.minFilter=b.VV,l.needsUpdate=!0,l}),o=`
+${d.t}uniform float uTime;
+uniform float uFlick;
+uniform vec4 uLens;
+uniform float uThermal;
+uniform float uXray;
+uniform float uRating;
+uniform float uCut;
+uniform vec3 uHit;
+uniform float uWater;
+uniform sampler2D uNoise;
+/** 0 = what the eye sees, 1 = what the thermal camera sees */
+float thermalAt(vec2 px) {
+  return max(uThermal, uLens.w * (1.0 - smoothstep(uLens.z - 1.5, uLens.z, distance(px, uLens.xy))));
+}
+`;a.s(["R",0,j,"S",0,.35,"W",0,{time:0,valve:1,water:0,point:null,hit:{u:0,v:0},fall:0,far:1,aim:null,explode:0,pose:{build:9,service:0},air:1,force:1,clean:0,phase:"aim",sensor:352,still:!1},"X",0,k,"e",0,16,"h",0,h,"k",0,1e3,"m",0,m,"s",0,-13,"t",0,o,"u",0,g,"v",0,function(){return{uTime:{value:0},uFlick:{value:1},uLens:{value:new b.$i(0,0,1,0)},uThermal:{value:0},uXray:{value:0},uRating:{value:0},uCut:{value:1e3},uScale:{value:1},...(0,d.L)(),uHit:{value:new b.cE(-16,0,0)},uWater:{value:0},uNoise:{value:m.get()},uRelief:{value:null},uTex3:{value:n.get()}}},"w",0,i,"x",0,n,"z",0,1.55])}]);
